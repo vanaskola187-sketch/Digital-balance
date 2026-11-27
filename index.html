@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B1026">
+  <title>Цифровой Баланс — жизнь за пределами экрана | Проект «Точка выбора»</title>
+  <meta name="description" content="Интерактивный проект о цифровом благополучии: калькулятор экранного времени, экспресс-тест, чек-лист детокса и 7-дневный челлендж. Все данные остаются в вашем браузере.">
+  <meta property="og:title" content="Цифровой Баланс — жизнь за пределами экрана">
+  <meta property="og:description" content="Калькулятор экранного времени, экспресс-тест и 7-дневный детокс без стресса.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322D3EE'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Cpath d='M16 6l2.4 7.6L26 16l-7.6 2.4L16 26l-2.4-7.6L6 16l7.6-2.4z' fill='%230B1026'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+  <!-- SVG-спрайт иконок -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8M14 7h6v6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M6 21c0-9 4-15 14-16-1 10-7 14-14 16z"/><path d="M6 21c2-6 5-9 9-11"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M13 7l-2 4 3 3 1 6M11 11l-3 3M14 14l4 3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.7 3.6A6 6 0 0 1 18 8c0 4.5 1.4 6.6 2.3 7.6M6.3 6.3C6.1 6.8 6 7.4 6 8c0 7-3 8-3 8h14"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0M3 3l18 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 2-3 2-4.5A4.5 4.5 0 0 0 16.5 5c-1.7 0-3 .8-4.5 2.5C10.5 5.8 9.2 5 7.5 5A4.5 4.5 0 0 0 3 9.5c0 1.5.5 3 2 4.5l7 7z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-3-.4-4.2-1L3 20l1.3-4.9A8.3 8.3 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3l4 4L8 20H4v-4zM14 6l4 4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v5h-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v4M12 17.5v.5"/></symbol>
+    <symbol id="i-meal" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 3v18M16 3c3 2 3 7 0 9"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M7 16a5 5 0 0 1 10 0M12 3v3M5 8l1.5 1.5M19 8l-1.5 1.5M2 16h2M20 16h2M3 20h18M9 6l3-3 3 3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 3v18M17 3v18M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  </svg>
+
+  <!-- Живой фон: аврора + сетка + зерно -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__aurora">
+      <div class="orb orb--1" data-speed="0.10"><div class="orb__core"></div></div>
+      <div class="orb orb--2" data-speed="0.16"><div class="orb__core"></div></div>
+      <div class="orb orb--3" data-speed="0.06"><div class="orb__core"></div></div>
+    </div>
+    <div class="bg__dots"></div>
+    <div class="bg__grain"></div>
+  </div>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <noscript><div class="noscript-note">Для интерактивных модулей (калькулятор, тест, чек-лист) включите JavaScript.</div></noscript>
+
+  <!-- Шапка -->
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Цифровой Баланс — на главную">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#818CF8"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+          <circle cx="16" cy="16" r="14" fill="url(#logo-grad)"/>
+          <path d="M16 6l2.4 7.6L26 16l-7.6 2.4L16 26l-2.4-7.6L6 16l7.6-2.4z" fill="#0B1026"/>
+        </svg>
+        <span class="logo__text">Цифровой&nbsp;<span class="logo__accent">Баланс</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" data-section="stats" href="#stats">Статистика</a></li>
+          <li><a class="nav__link" data-section="alternatives" href="#alternatives">Альтернативы</a></li>
+          <li><a class="nav__link" data-section="calculator" href="#calculator">Калькулятор</a></li>
+          <li><a class="nav__link" data-section="quiz" href="#quiz">Тест</a></li>
+          <li><a class="nav__link" data-section="checklist" href="#checklist">Чек-лист</a></li>
+          <li><a class="nav__link" data-section="challenge" href="#challenge">Челлендж</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--amber btn--sm header__cta" href="#challenge">Начать детокс</a>
+
+      <button class="burger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+        <span></span><span></span>
+      </button>
+    </div>
+    <span class="header__progress" id="scroll-progress" aria-hidden="true"></span>
+  </header>
+
+  <main id="main">
+
+    <!-- Герой -->
+    <section class="hero" id="top" aria-label="Главный экран">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="badge reveal"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Проект «Точка выбора»</p>
+          <h1 class="hero__title reveal" style="--d:.08s">Жизнь за пределами <span class="grad-text">экрана</span></h1>
+          <p class="hero__subtitle reveal" style="--d:.16s">Верни контроль над своим временем: узнай, сколько месяцев в году забирает смартфон, проверь уровень цифровой усталости и начни 7-дневный детокс без стресса.</p>
+          <div class="hero__actions reveal" style="--d:.24s">
+            <a class="btn btn--primary" href="#calculator">Рассчитать время<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--ghost" href="#quiz"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Пройти тест</a>
+          </div>
+          <ul class="hero__facts reveal" style="--d:.32s">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>2 минуты на тест</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg>7 дней до привычки</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>0 данных на сервер</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" style="--d:.2s">
+          <div class="scene">
+            <div class="scene__stars" id="stars" aria-hidden="true"></div>
+            <div class="scene__halo scene__halo--night" aria-hidden="true"></div>
+            <div class="scene__halo scene__halo--dawn" aria-hidden="true"></div>
+            <div class="scene__sun" aria-hidden="true"></div>
+
+            <span class="scene__mode" id="scene-mode"><span class="scene__mode-dot" aria-hidden="true"></span><span id="scene-mode-text">Экран включён</span></span>
+
+            <div class="phone" aria-hidden="true">
+              <span class="phone__nub"></span>
+              <div class="phone__screen">
+                <div class="phone__status"><span>21:47</span><span class="phone__battery">84%</span></div>
+                <div class="feed">
+                  <div class="feed__group">
+                    <div class="f-row"><span class="f-ava f-ava--cyan"></span><span class="f-lines"><i style="width:72%"></i><i style="width:46%"></i></span></div>
+                    <div class="f-img f-img--cyan"></div>
+                    <div class="f-row"><span class="f-ava f-ava--amber"></span><span class="f-lines"><i style="width:60%"></i><i style="width:80%"></i></span></div>
+                    <div class="f-row"><span class="f-ava f-ava--green"></span><span class="f-lines"><i style="width:55%"></i><i style="width:34%"></i></span></div>
+                    <div class="f-img f-img--amber"></div>
+                    <div class="f-row"><span class="f-ava f-ava--violet"></span><span class="f-lines"><i style="width:68%"></i><i style="width:42%"></i></span></div>
+                  </div>
+                  <div class="feed__group" aria-hidden="true">
+                    <div class="f-row"><span class="f-ava f-ava--cyan"></span><span class="f-lines"><i style="width:72%"></i><i style="width:46%"></i></span></div>
+                    <div class="f-img f-img--cyan"></div>
+                    <div class="f-row"><span class="f-ava f-ava--amber"></span><span class="f-lines"><i style="width:60%"></i><i style="width:80%"></i></span></div>
+                    <div class="f-row"><span class="f-ava f-ava--green"></span><span class="f-lines"><i style="width:55%"></i><i style="width:34%"></i></span></div>
+                    <div class="f-img f-img--amber"></div>
+                    <div class="f-row"><span class="f-ava f-ava--violet"></span><span class="f-lines"><i style="width:68%"></i><i style="width:42%"></i></span></div>
+                  </div>
+                </div>
+                <div class="phone__off">
+                  <svg class="ic ic--xl" aria-hidden="true"><use href="#i-sun"/></svg>
+                  <span class="phone__off-time">06:12</span>
+                  <span class="phone__off-text">Рассвет. Тишина.</span>
+                  <span class="phone__off-chip">0 уведомлений</span>
+                </div>
+              </div>
+            </div>
+
+            <span class="chip chip--bell" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>47 уведомлений</span>
+            <span class="chip chip--heart" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>128</span>
+            <span class="chip chip--clock" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>+2 ч экрана</span>
+            <span class="chip chip--chat" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>12 новых</span>
+          </div>
+
+          <button class="power-btn" id="power-toggle" type="button" aria-pressed="false">
+            <svg class="ic" aria-hidden="true"><use href="#i-power"/></svg>
+            <span id="power-label">Выключить экран</span>
+          </button>
+          <p class="scene__caption" id="scene-caption">Нажми на кнопку питания — сделай свою точку выбора.</p>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#stats" aria-label="Листай вниз к статистике">
+        <span>листай вниз</span><svg class="ic ic--down" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+      </a>
+    </section>
+
+    <!-- Статистика -->
+    <section class="section" id="stats" aria-labelledby="stats-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Статистика</p>
+        <h2 class="section__title reveal" id="stats-title" style="--d:.06s">Почему важен цифровой баланс?</h2>
+        <p class="section__desc reveal" style="--d:.12s">Три цифры, которые объясняют, почему стоит нажать на паузу.</p>
+
+        <div class="grid-3">
+          <article class="card stat reveal" style="--d:.1s">
+            <span class="stat__icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <p class="stat__value" data-target="4.5" data-decimals="1" data-suffix=" ч">4,5 ч</p>
+            <h3 class="card__title">Среднее время в сети</h3>
+            <p class="card__text">Именно столько современный молодой человек проводит в соцсетях и играх ежедневно.</p>
+            <div class="stat__bars" aria-hidden="true">
+              <span style="--h:14px;--i:0"></span><span style="--h:22px;--i:1"></span><span style="--h:18px;--i:2"></span><span style="--h:30px;--i:3"></span><span style="--h:26px;--i:4"></span><span style="--h:38px;--i:5"></span><span style="--h:44px;--i:6"></span>
+            </div>
+          </article>
+          <article class="card stat reveal" style="--d:.2s">
+            <span class="stat__icon"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <p class="stat__value" data-target="68" data-suffix=" дней">68 дней</p>
+            <h3 class="card__title">В год уходит в экран</h3>
+            <p class="card__text">Более двух полных месяцев круглосуточного просмотра ленты новостей каждый год.</p>
+            <div class="stat__bars" aria-hidden="true">
+              <span style="--h:10px;--i:0"></span><span style="--h:16px;--i:1"></span><span style="--h:24px;--i:2"></span><span style="--h:20px;--i:3"></span><span style="--h:34px;--i:4"></span><span style="--h:40px;--i:5"></span><span style="--h:44px;--i:6"></span>
+            </div>
+          </article>
+          <article class="card stat reveal" style="--d:.3s">
+            <span class="stat__icon"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span>
+            <p class="stat__value" data-target="40" data-prefix="+" data-suffix="%">+40%</p>
+            <h3 class="card__title">К продуктивности</h3>
+            <p class="card__text">Настолько возрастает концентрация внимания при отказе от уведомлений во время учёбы.</p>
+            <div class="stat__bars" aria-hidden="true">
+              <span style="--h:12px;--i:0"></span><span style="--h:18px;--i:1"></span><span style="--h:26px;--i:2"></span><span style="--h:24px;--i:3"></span><span style="--h:32px;--i:4"></span><span style="--h:36px;--i:5"></span><span style="--h:44px;--i:6"></span>
+            </div>
+          </article>
+        </div>
+        <p class="section__footnote reveal">Оценочные данные на основе открытых исследований цифрового благополучия.</p>
+      </div>
+    </section>
+
+    <!-- Альтернативы -->
+    <section class="section" id="alternatives" aria-labelledby="alt-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Альтернативы</p>
+        <h2 class="section__title reveal" id="alt-title" style="--d:.06s">Чем заменить скроллинг ленты?</h2>
+        <p class="section__desc reveal" style="--d:.12s">Три проверенных способа восстановить энергию и концентрацию без гаджетов.</p>
+
+        <div class="grid-3">
+          <article class="media-card reveal" style="--d:.1s">
+            <div class="media-card__art">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Иллюстрация: прогулка на природе на рассвете">
+                <defs>
+                  <linearGradient id="nat-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0F766E"/></linearGradient>
+                  <radialGradient id="nat-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F59E0B"/></radialGradient>
+                  <linearGradient id="nat-h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#065F46"/><stop offset="1" stop-color="#047857"/></linearGradient>
+                  <linearGradient id="nat-h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34D399"/></linearGradient>
+                  <linearGradient id="nat-h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#6EE7B7"/></linearGradient>
+                </defs>
+                <rect width="400" height="240" fill="url(#nat-sky)"/>
+                <circle cx="300" cy="70" r="48" fill="#F59E0B" opacity=".22"/>
+                <circle cx="300" cy="70" r="32" fill="url(#nat-sun)"/>
+                <path d="M60 52q6-8 12 0M84 60q6-8 12 0" stroke="#E0F2FE" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M0 150Q100 100 200 140T400 130V240H0Z" fill="url(#nat-h1)"/>
+                <path d="M0 175Q120 130 240 170T400 160V240H0Z" fill="url(#nat-h2)" opacity=".95"/>
+                <path d="M0 205Q150 170 300 200T400 195V240H0Z" fill="url(#nat-h3)"/>
+                <path d="M60 240C120 210 180 215 212 190" stroke="#FDE68A" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 12"/>
+                <g fill="#064E3B"><path d="M70 168l14-30 14 30z"/><path d="M70 152l14-26 14 26z"/><rect x="81" y="168" width="6" height="12" rx="2"/></g>
+                <g fill="#065F46"><path d="M120 182l12-26 12 26z"/><path d="M120 168l12-22 12 22z"/><rect x="129" y="182" width="5" height="10" rx="2"/></g>
+                <g fill="#064E3B"><path d="M330 166l13-28 13 28z"/><path d="M330 151l13-24 13 24z"/><rect x="340" y="166" width="6" height="11" rx="2"/></g>
+                <circle cx="160" cy="120" r="3" fill="#FCD34D"/><circle cx="250" cy="105" r="2.5" fill="#FCD34D"/><circle cx="205" cy="135" r="2" fill="#FFE9A8"/>
+              </svg>
+            </div>
+            <div class="media-card__body">
+              <h3 class="card__title">Прогулки на природе</h3>
+              <p class="card__text">Всего 30 минут ходьбы без наушников снижают уровень кортизола и возвращают ясность ума.</p>
+              <p class="micro-step"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Микро-шаг: 30 минут пешком — сегодня</p>
+            </div>
+          </article>
+
+          <article class="media-card reveal" style="--d:.2s">
+            <div class="media-card__art">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Иллюстрация: бумажная книга при тёплом свете">
+                <defs>
+                  <linearGradient id="bk-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1B4B"/><stop offset="1" stop-color="#312E81"/></linearGradient>
+                  <linearGradient id="bk-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7ED"/><stop offset="1" stop-color="#FDE9C8"/></linearGradient>
+                </defs>
+                <rect width="400" height="240" fill="url(#bk-bg)"/>
+                <rect x="292" y="26" width="84" height="84" rx="14" fill="#0F172A" stroke="#A5B4FC" stroke-opacity=".4" stroke-width="2"/>
+                <path d="M348 52a18 18 0 1 1-16-24 14 14 0 0 0 16 24z" fill="#FDE68A"/>
+                <circle cx="310" cy="44" r="2" fill="#C7D2FE"/><circle cx="322" cy="90" r="1.8" fill="#C7D2FE"/><circle cx="360" cy="96" r="2.2" fill="#C7D2FE"/>
+                <ellipse cx="200" cy="202" rx="150" ry="24" fill="#F59E0B" opacity=".18"/>
+                <path d="M40 202h320" stroke="#6D28D9" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+                <path d="M200 192C150 180 112 182 86 192L86 122C112 112 150 110 200 122Z" fill="url(#bk-page)"/>
+                <path d="M200 192C250 180 288 182 314 192L314 122C288 112 250 110 200 122Z" fill="#FFF3DF"/>
+                <path d="M200 122v70" stroke="#D6B98C" stroke-width="3"/>
+                <g stroke="#C2A878" stroke-width="3" stroke-linecap="round"><path d="M104 136h74M104 150h64M104 164h70"/><path d="M222 136h74M222 150h64M222 164h70"/></g>
+                <path d="M296 122v34l8-8 8 8v-34z" fill="#FB7185"/>
+                <path d="M150 84l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FCD34D"/>
+                <path d="M250 66l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z" fill="#67E8F9"/>
+                <circle cx="205" cy="92" r="3" fill="#FCD34D"/><circle cx="120" cy="104" r="2.4" fill="#A78BFA"/>
+              </svg>
+            </div>
+            <div class="media-card__body">
+              <h3 class="card__title">Бумажные книги</h3>
+              <p class="card__text">Чтение перед сном вместо ленты новостей помогает мозгу быстрее переключаться в режим отдыха.</p>
+              <p class="micro-step"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Микро-шаг: 10 страниц перед сном</p>
+            </div>
+          </article>
+
+          <article class="media-card reveal" style="--d:.3s">
+            <div class="media-card__art">
+              <svg viewBox="0 0 400 240" role="img" aria-label="Иллюстрация: мяч и энергия живого движения">
+                <defs>
+                  <linearGradient id="act-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C4A6E"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+                  <linearGradient id="act-ball" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#FB7185"/></linearGradient>
+                </defs>
+                <rect width="400" height="240" fill="url(#act-bg)"/>
+                <circle cx="200" cy="240" r="150" fill="none" stroke="#22D3EE" stroke-opacity=".3" stroke-width="3"/>
+                <circle cx="200" cy="240" r="105" fill="none" stroke="#22D3EE" stroke-opacity=".2" stroke-width="2"/>
+                <circle cx="200" cy="118" r="72" fill="none" stroke="#F59E0B" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 10"/>
+                <circle cx="200" cy="118" r="94" fill="none" stroke="#F59E0B" stroke-opacity=".2" stroke-width="2" stroke-dasharray="2 12"/>
+                <ellipse cx="200" cy="208" rx="70" ry="12" fill="#020617" opacity=".4"/>
+                <circle cx="200" cy="118" r="46" fill="url(#act-ball)"/>
+                <path d="M158 104c26 16 58 16 84 0M158 132c26-16 58-16 84 0M200 72v92" stroke="#7C2D12" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M96 96q-18 10-22 28M104 128q-12 8-14 20" stroke="#67E8F9" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M304 84l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#34D399"/>
+                <path d="M322 140l2.2 6.6 6.6 2.2-6.6 2.2-2.2 6.6-2.2-6.6-6.6-2.2 6.6-2.2z" fill="#67E8F9"/>
+                <path d="M84 60c3-5 9-5 11 0 2-5 8-5 11 0 2 4-4 9-11 13-7-4-13-9-11-13z" fill="#FB7185"/>
+                <circle cx="130" cy="52" r="3" fill="#FCD34D"/><circle cx="286" cy="52" r="2.5" fill="#A78BFA"/>
+              </svg>
+            </div>
+            <div class="media-card__body">
+              <h3 class="card__title">Живая активность</h3>
+              <p class="card__text">Спорт и живое общение запускают выработку естественного дофамина без цифровой перегрузки.</p>
+              <p class="micro-step"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Микро-шаг: позови друга на прогулку</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Дыхательная практика -->
+        <div class="breath reveal">
+          <div class="breath__info">
+            <p class="eyebrow eyebrow--inline"><span class="eyebrow__dot" aria-hidden="true"></span>Практика</p>
+            <h3 class="breath__title">Минута тишины</h3>
+            <p class="card__text">Дыхание 4-4-6: вдох на 4 счёта, пауза на 4, выдох на 6. Три цикла — и лента уже не кажется такой срочной.</p>
+            <div class="breath__controls">
+              <button class="btn btn--primary btn--sm" id="breath-toggle" type="button" aria-pressed="false">
+                <svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span id="breath-label">Начать дыхание</span>
+              </button>
+              <span class="breath__cycles" id="breath-cycles">3 цикла ≈ 42 секунды</span>
+            </div>
+            <span class="sr-only" id="breath-live" aria-live="polite"></span>
+          </div>
+          <div class="breath__stage" aria-hidden="true">
+            <span class="breath__ring breath__ring--outer"></span>
+            <span class="breath__ring breath__ring--inner"></span>
+            <span class="breath__circle" id="breath-circle"></span>
+            <span class="breath__label"><span class="breath__phase" id="breath-phase">Готовы?</span><span class="breath__count" id="breath-count">4·4·6</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Калькулятор -->
+    <section class="section" id="calculator" aria-labelledby="calc-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Калькулятор</p>
+        <h2 class="section__title reveal" id="calc-title" style="--d:.06s">Калькулятор экранного времени</h2>
+        <p class="section__desc reveal" style="--d:.12s">Передвинь ползунок — и посмотри, сколько жизни уходит в экран.</p>
+
+        <div class="calc-box reveal" id="calc-box" data-state="mid">
+          <div class="calc-box__controls">
+            <label class="calc-label" for="hours-range">Сколько часов в день вы проводите в смартфоне/ПК (не для учёбы)?
+              <output class="calc-value" id="hours-display" for="hours-range">4 ч.</output>
+            </label>
+            <input class="range-input" type="range" id="hours-range" min="1" max="16" step="1" value="4" aria-describedby="calc-advice">
+            <div class="range-marks" aria-hidden="true"><span>1 ч</span><span>4 ч</span><span>8 ч</span><span>12 ч</span><span>16 ч</span></div>
+
+            <div class="calc-presets" role="group" aria-label="Быстрый выбор количества часов">
+              <span class="calc-presets__label">Быстрый выбор:</span>
+              <button class="calc-preset" type="button" data-hours="2">2 ч</button>
+              <button class="calc-preset" type="button" data-hours="4">4 ч</button>
+              <button class="calc-preset" type="button" data-hours="8">8 ч</button>
+              <button class="calc-preset" type="button" data-hours="12">12 ч</button>
+            </div>
+
+            <p class="advice-box" id="calc-advice" aria-live="polite">Умеренный уровень. Попробуйте убрать телефон за 1 час до сна, чтобы освободить ещё ~15 дней в году.</p>
+
+            <div class="calc-eq">
+              <p class="calc-eq__title">Этот год можно было бы потратить на:</p>
+              <ul class="calc-eq__list">
+                <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><strong id="eq-books">183</strong>книг</li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-walk"/></svg><strong id="eq-km">5840</strong>км пешком</li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg><strong id="eq-films">730</strong>фильмов</li>
+              </ul>
+              <p class="calc-eq__note">≈ оценки при 8 ч на книгу, 4 км/ч и 2 ч на фильм</p>
+            </div>
+          </div>
+
+          <div class="calc-box__visual">
+            <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="Диаграмма: доля года, которую занимает экран">
+              <defs>
+                <linearGradient id="grad-low" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient>
+                <linearGradient id="grad-mid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+                <linearGradient id="grad-high" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#FB7185"/></linearGradient>
+              </defs>
+              <circle class="donut-ticks" cx="100" cy="100" r="96" fill="none" stroke="rgba(234,240,251,.18)" stroke-width="2" stroke-dasharray="2 10"/>
+              <circle class="donut-track" cx="100" cy="100" r="84" fill="none" stroke="rgba(234,240,251,.09)" stroke-width="16"/>
+              <circle class="donut-fg" id="donut-progress" cx="100" cy="100" r="84" fill="none" stroke="url(#grad-mid)" stroke-width="16" stroke-linecap="round" stroke-dasharray="527.79" stroke-dashoffset="527.79" transform="rotate(-90 100 100)"/>
+            </svg>
+            <div class="donut-text" aria-hidden="true">
+              <span class="donut-text__big" id="days-year">61</span>
+              <span class="donut-text__small">дней в году</span>
+              <span class="donut-text__pct" id="calc-percent">17% года</span>
+            </div>
+            <p class="donut-caption">из 365 дней календарного года</p>
+            <span class="sr-only" id="calc-live" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тест -->
+    <section class="section" id="quiz" aria-labelledby="quiz-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Экспресс-тест</p>
+        <h2 class="section__title reveal" id="quiz-title" style="--d:.06s">Экспресс-тест: кто кем управляет?</h2>
+        <p class="section__desc reveal" style="--d:.12s">5 вопросов — 2 минуты. Честные ответы дают точный результат.</p>
+
+        <div class="quiz-box reveal" id="quiz-box" data-tier="mid">
+          <div id="quiz-content">
+            <div class="quiz-progress" id="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" aria-label="Прогресс теста">
+              <span class="quiz-progress__fill" id="quiz-progress-bar"></span>
+            </div>
+            <div id="quiz-body">
+              <p class="quiz-step" id="quiz-step">Вопрос 1 из 5</p>
+              <h3 class="quiz-question" id="quiz-question">Загрузка вопроса…</h3>
+              <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+            </div>
+          </div>
+
+          <div id="quiz-result" class="hidden">
+            <div class="result-head">
+              <span class="result-icon" id="result-icon" aria-hidden="true"></span>
+              <h3 class="result-title" id="result-title"></h3>
+            </div>
+            <p class="result-desc" id="result-desc"></p>
+            <div class="result-meter" role="img" aria-label="Оценка">
+              <span class="result-meter__marker" id="result-marker"></span>
+            </div>
+            <div class="result-meter-labels" aria-hidden="true"><span>0 — баланс</span><span>10 — перегруз</span></div>
+            <div class="result-actions">
+              <button class="btn btn--ghost btn--sm" id="quiz-restart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Пройти заново</button>
+              <a class="btn btn--primary btn--sm" href="#checklist">К чек-листу<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Чек-лист -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Чек-лист</p>
+        <h2 class="section__title reveal" id="checklist-title" style="--d:.06s">Чек-лист цифрового детокса</h2>
+        <p class="section__desc reveal" style="--d:.12s">Отмечайте выполненные шаги. Прогресс сохраняется автоматически — только в вашем браузере.</p>
+
+        <div class="checklist-box reveal">
+          <div class="checklist-header">
+            <span>Прогресс выполнения</span>
+            <strong class="checklist-counter" id="checklist-counter">0 / 5</strong>
+          </div>
+          <div class="checklist-progress" id="checklist-progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Выполнено шагов">
+            <span class="checklist-progress__fill" id="checklist-bar"></span>
+          </div>
+
+          <ul class="checklist" id="checklist-items">
+            <li>
+              <label class="checkbox-label task">
+                <input type="checkbox" class="checkbox-input" data-task="t1">
+                <span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24" class="checkbox-check"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                <span class="task__icon" aria-hidden="true"><svg class="ic"><use href="#i-bell-off"/></svg></span>
+                <span class="checkbox-text"><strong class="task-title">Отключить push-уведомления от всех соцсетей и игр</strong><small class="task-hint">Настройки → Уведомления → выключить всё лишнее</small></span>
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-label task">
+                <input type="checkbox" class="checkbox-input" data-task="t2">
+                <span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24" class="checkbox-check"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                <span class="task__icon" aria-hidden="true"><svg class="ic"><use href="#i-sunrise"/></svg></span>
+                <span class="checkbox-text"><strong class="task-title">Не брать телефон в руки первые 30 минут после пробуждения</strong><small class="task-hint">Зарядка, вода, окно вместо ленты</small></span>
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-label task">
+                <input type="checkbox" class="checkbox-input" data-task="t3">
+                <span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24" class="checkbox-check"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                <span class="task__icon" aria-hidden="true"><svg class="ic"><use href="#i-meal"/></svg></span>
+                <span class="checkbox-text"><strong class="task-title">Ужин без экранов</strong><small class="task-hint">Телефон — в другую комнату, разговор — здесь</small></span>
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-label task">
+                <input type="checkbox" class="checkbox-input" data-task="t4">
+                <span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24" class="checkbox-check"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                <span class="task__icon" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>
+                <span class="checkbox-text"><strong class="task-title">Час до сна — бумажная книга вместо ленты</strong><small class="task-hint">Свет тёплый, лента закрыта</small></span>
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-label task">
+                <input type="checkbox" class="checkbox-input" data-task="t5">
+                <span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24" class="checkbox-check"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                <span class="task__icon" aria-hidden="true"><svg class="ic"><use href="#i-walk"/></svg></span>
+                <span class="checkbox-text"><strong class="task-title">Прогулка 30 минут без наушников</strong><small class="task-hint">Город звучит лучше любого плейлиста</small></span>
+              </label>
+            </li>
+          </ul>
+
+          <div class="checklist-done hidden" id="checklist-done" role="status">
+            <svg class="ic ic--lg" aria-hidden="true"><use href="#i-spark"/></svg>
+            <div><strong>День закрыт!</strong><span>Все 5 шагов выполнены — ты выбрал жизнь офлайн.</span></div>
+          </div>
+
+          <div class="checklist-footer">
+            <span class="checklist-note"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Сохраняется автоматически</span>
+            <button class="btn btn--ghost btn--sm" id="checklist-reset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Сбросить день</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Челлендж -->
+    <section class="section" id="challenge" aria-labelledby="challenge-title">
+      <div class="section__glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Челлендж</p>
+        <h2 class="section__title reveal" id="challenge-title" style="--d:.06s">7-дневный челлендж «Точка выбора»</h2>
+        <p class="section__desc reveal" style="--d:.12s">Заполни карточку участника, скачай её и держи цель перед глазами всю неделю.</p>
+
+        <div class="form-wrapper reveal">
+          <form id="challenge-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="user-name">Как тебя зовут?</label>
+              <input class="form-input" type="text" id="user-name" name="name" placeholder="Например, Иван" autocomplete="name" aria-describedby="name-error">
+              <p class="form-error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="user-goal">Твоя цель на 7 дней</label>
+              <textarea class="form-input" id="user-goal" name="goal" rows="3" maxlength="140" placeholder="Например: экран не больше 2 часов в день" aria-describedby="goal-error goal-counter"></textarea>
+              <div class="form-meta"><p class="form-error" id="goal-error" aria-live="polite"></p><span class="goal-counter" id="goal-counter">0/140</span></div>
+            </div>
+            <div class="form-group">
+              <div class="privacy-row">
+                <label class="checkbox-label checkbox-label--sm" for="privacy-agree">
+                  <input type="checkbox" id="privacy-agree" class="checkbox-input" aria-describedby="privacy-error">
+                  <span class="checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24" class="checkbox-check"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                  <span class="checkbox-text">Я соглашаюсь с</span>
+                </label>
+                <button type="button" class="link-btn" id="open-privacy">политикой конфиденциальности</button>
+              </div>
+              <p class="form-error" id="privacy-error" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--amber btn--full" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Присоединиться к челленджу</button>
+          </form>
+
+          <div class="participant-card hidden" id="participant-card" role="status">
+            <div class="pc-head">
+              <span class="pc-avatar" id="pc-avatar" aria-hidden="true"></span>
+              <div class="pc-head__text">
+                <strong class="pc-name" id="pc-name"></strong>
+                <span class="pc-date"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span id="pc-date"></span></span>
+              </div>
+            </div>
+            <p class="pc-goal" id="pc-goal"></p>
+            <div class="pc-days" aria-label="7 дней челленджа, день 1 активен">
+              <span class="is-today">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+            </div>
+            <div class="pc-actions">
+              <button class="btn btn--amber btn--sm" id="pc-download" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать карточку</button>
+              <button class="btn btn--ghost btn--sm" id="pc-edit" type="button"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Редактировать</button>
+            </div>
+            <p class="pc-note"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Хранится только в вашем браузере</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="logo__text">Цифровой&nbsp;<span class="logo__accent">Баланс</span></span>
+          <p class="footer__tagline">Учебный проект о цифровом благополучии. Никаких трекеров, cookies и серверов — всё живёт в вашем браузере.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#stats">Статистика</a>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#quiz">Тест</a>
+          <a href="#checklist">Чек-лист</a>
+        </nav>
+        <button class="link-btn link-btn--light" id="footer-privacy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Политика конфиденциальности</button>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Цифровой Баланс · Проект «Точка выбора»</span>
+        <span>Сделано с заботой о внимании</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно -->
+  <div class="modal hidden" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal__content">
+      <button class="modal__close" id="close-privacy" type="button" aria-label="Закрыть окно"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h3 class="modal__title" id="privacy-title"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-shield"/></svg>Политика конфиденциальности</h3>
+      <p class="modal__text">Сайт «Цифровой Баланс» — учебный конкурсный проект. Он не собирает, не передаёт и не продаёт персональные данные.</p>
+      <p class="modal__text">Имя, цель, прогресс чек-листа и режим тишины сохраняются только в <code>localStorage</code> вашего браузера (<code>db_dawn</code>, <code>digital_balance_tasks</code>, <code>db_participant</code>) и никогда не отправляются на сервер.</p>
+      <p class="modal__text">Сайт не использует cookies, аналитику и сторонние трекеры. Очистить данные можно кнопкой сброса в чек-листе или очисткой данных сайта в браузере.</p>
+      <button class="btn btn--primary btn--sm" id="privacy-ok" type="button">Понятно</button>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Уведомления"></div>
+  <button class="to-top" id="to-top" type="button" aria-label="Наверх"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+  <canvas class="confetti" id="confetti-canvas" aria-hidden="true"></canvas>
+
+</body>
+</html>
